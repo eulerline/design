@@ -57,3 +57,21 @@ The evidence record is defined as a shared format that the tools emit. No collec
 The tools are written in Go.
 
 **Why:** one static binary with no runtime, the same in every CI system and on a laptop, with tests that run in seconds.
+
+## D10. A tool's CI wrapper may read the platform (2027-01-01)
+
+Refines D7. The thin wrapper that runs a tool as a CI check may read what it needs from the platform it runs on, such as the base and head of a change request and who set a label. The tool's own program never does: it gets those facts as flags. The wrapper decides nothing beyond turning platform facts into flags and the exit code into a check result.
+
+**Why:** the shared adapters do not exist yet, and a check that runs on one platform should not wait for them. Keeping platform access out of the program means the wrapper can move to the shared adapters later without changing the tool.
+
+## D11. Test commands may be defined on the base (2027-01-01)
+
+Eulerchecker may work out the test commands for a change from definitions on the protected base branch, as well as being given them by the caller. They are never read from the change.
+
+**Why:** a CI check knows which files a change touches, not how to run them, and a change that chose its own test command could choose one that always gives the answer it wants.
+
+## D12. An exemption needs a second identity, and lapses (2027-01-01)
+
+A mark that exempts a change counts only when someone other than the author of the change request set it, and only until new commits are pushed. Agents open change requests under an identity of their own, not under that of the person who maintains the repository.
+
+**Why:** if an agent shares the maintainer's account, the platform cannot tell the two apart, and no mark by the maintainer can count. A mark that outlived new commits would exempt work that nobody had looked at.

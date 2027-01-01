@@ -25,7 +25,8 @@ A run that judges more than one thing, such as several test commands, lists each
 A tool may define a result for a change that its question does not apply to, such as a change declared to have no change in behaviour. That result:
 
 - is a result of its own, of kind positive, with a name that cannot be mistaken for the tool's ordinary positive result;
-- is declared only from the protected base branch, or by a mark on the change request that the author of the change cannot set;
+- is declared only from the protected base branch, or by a mark on the change request that someone other than its author has set, according to the platform's own record;
+- lapses, when it was declared by a mark, as soon as new commits are pushed to the change. The mark has to be set again;
 - is never declared by a file in the change. That follows from the configuration rule below.
 
 ## Exit codes
