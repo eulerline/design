@@ -16,6 +16,18 @@ Every command that judges something gives one of three kinds of answer. Each too
 
 **An indeterminate answer is never a pass.** A caller that treats it as one is wrong, and a tool must never report it in a way that can be mistaken for positive.
 
+### When one run judges several things
+
+A run that judges more than one thing, such as several test commands, lists each verdict in `data` and gives one kind for the whole run: the worst of them. Indeterminate is worse than negative, and negative is worse than positive. The exit code follows that kind.
+
+### When the question does not apply
+
+A tool may define a result for a change that its question does not apply to, such as a change declared to have no change in behaviour. That result:
+
+- is a result of its own, of kind positive, with a name that cannot be mistaken for the tool's ordinary positive result;
+- is declared only from the protected base branch, or by a mark on the change request that the author of the change cannot set;
+- is never declared by a file in the change. That follows from the configuration rule below.
+
 ## Exit codes
 
 | Code | Meaning |
@@ -28,6 +40,8 @@ Every command that judges something gives one of three kinds of answer. Each too
 | Any other | An internal error. Callers treat it as indeterminate |
 
 A tool uses no other codes for its results.
+
+**Temporary is not a result.** A command that exits 75 has judged nothing and records no outcome. A change that a queue puts back to wait its turn has no outcome yet; its outcomes are still only the tool's positive and negative results.
 
 ## Output
 
