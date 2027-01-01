@@ -10,6 +10,7 @@ This repository holds only what spans more than one component. Each component's 
 |---|---|
 | [component-map.md](component-map.md) | Every component, what it owns, what it does not own, and what passes between them |
 | [decisions.md](decisions.md) | Decisions that affect more than one component, with dates and reasons |
+| [conventions.md](conventions.md) | What every tool does the same way: exit codes, output, command line, configuration. Proposed |
 | [evidence-record.md](evidence-record.md) | The shared record of what was tested and what landed. Not defined yet |
 
 ## Components
