@@ -45,7 +45,7 @@ A tool uses no other codes for its results.
 
 ## Output
 
-- **Standard output is one JSON document and nothing else.** Text for people goes to standard error.
+- **A run that reaches an answer prints one JSON document on standard output and nothing else.** Text for people goes to standard error.
 - Every document has the same envelope:
 
 ```json
@@ -67,6 +67,23 @@ A tool uses no other codes for its results.
 - Times are UTC in ISO 8601. Commits are full hashes.
 - No names or email addresses. People and accounts appear as the platform's ids only.
 
+### When a run reaches no answer
+
+The document is promised for exit codes 0, 3 and 65 from a command that judges, and for nothing else.
+
+| Run | Standard output | Exit code |
+|---|---|---|
+| Usage error | Empty | 64 |
+| Temporary | Empty | 75 |
+| Internal error | Undefined: it may be empty or cut short | Any other |
+| `--help` | The help text, for people | 0 |
+| `--version` | The version, on one line | 0 |
+
+- What went wrong goes to standard error, as text for people.
+- **A caller reads standard output only after exit code 0, 3 or 65.** After any other code it ignores whatever is there.
+- `--help` and `--version` judge nothing. A caller that wants an answer never passes them, so their exit code 0 cannot be taken for a positive answer.
+- **A tool that could not write the whole document does not exit 0 or 3.** A caller that finds no readable document after 0, 3 or 65 treats the run as indeterminate.
+
 ## Command line
 
 - Long flags in kebab case, such as `--base` and `--test-command`. No positional arguments whose order matters.
@@ -84,7 +101,8 @@ A tool uses no other codes for its results.
 
 - A tool is fetched by exact version and checked against a published checksum before it runs.
 - A tool needs no network access beyond the platform it serves.
-- A tool leaves the working tree as it found it, on every exit path.
+- A tool undoes every change it made to the working tree, on every exit path.
+- Files written by the commands a tool runs for the caller, such as the caches and reports of a test command, belong to the caller. The tool leaves them where they are and never removes a file it did not create.
 
 ## Changing this page
 
