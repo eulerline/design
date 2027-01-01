@@ -102,7 +102,8 @@ The document is promised for exit codes 0, 3 and 65 from a command that judges, 
 - A tool is fetched by exact version and checked against a published checksum before it runs.
 - A tool needs no network access beyond the platform it serves.
 - A tool undoes every change it made to the working tree, on every exit path.
-- Files written by the commands a tool runs for the caller, such as the caches and reports of a test command, belong to the caller. The tool leaves them where they are and never removes a file it did not create.
+- Untracked and ignored files written by the commands a tool runs for the caller, such as the caches and reports of a test command, belong to the caller. The tool leaves them where they are and never removes a file it did not create.
+- A tool that requires a clean checkout to start may put every tracked file back to that state when it ends, including one that a command it ran has changed.
 
 ## Changing this page
 
