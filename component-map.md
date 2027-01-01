@@ -9,7 +9,7 @@ Each component has one job. The purpose of this page is to keep it that way.
 | Component | Owns | Does not own | Takes in → gives out |
 |---|---|---|---|
 | **Eulerline** (merge queue) | The order in which changes land, and that the tested commit is the landed commit | Running tests, reviewing, deciding what is worth landing | A queued change → landed or ejected, with a reason |
-| **Eulerchecker** (test checker) | Whether a test depends on the change it claims to prove | Writing tests, running the full suite, measuring coverage | A base, a head and a test command → a verdict per test |
+| **Eulerchecker** (test checker) | Whether a test depends on the change it claims to prove | Writing tests, running the full suite, measuring coverage | A base, a head and a test command → a verdict per test command |
 | **Evidence record** | One schema for "what was tested, what landed, and for which requirement" | Collecting, signing, storing or displaying it | Verdicts and outcomes from the tools → one record |
 | **Platform adapters** | Talking to GitHub, Azure DevOps and GitLab | Any decision | Built once, inside Eulerline, and reused by the other tools |
 
