@@ -75,3 +75,9 @@ Eulerchecker may work out the test commands for a change from definitions on the
 A mark that exempts a change counts only when someone other than the author of the change request set it, and only until new commits are pushed. Agents open change requests under an identity of their own, not under that of the person who maintains the repository.
 
 **Why:** if an agent shares the maintainer's account, the platform cannot tell the two apart, and no mark by the maintainer can count. A mark that outlived new commits would exempt work that nobody had looked at.
+
+## D13. The CI wrapper applies the exemption rule (2027-01-02)
+
+Refines D10. Beside turning platform facts into flags, the wrapper decides whether a mark on a change request counts as an exemption, by the rule in D12. It decides nothing else. The rule is not extended until the checker has been tried on a real repository.
+
+**Why:** whether a mark counts depends on who set it and what happened since, and only the platform knows that. The program never reads the platform, so it cannot decide this itself. The rule already needs more platform reads than anything else in the wrapper, and none of them has been tried on a real change request.

@@ -17,8 +17,8 @@ This repository holds only what spans more than one component. Each component's 
 
 | Component | Repository | Status |
 |---|---|---|
-| Eulerline, the merge queue | [eulerline/eulerline](https://github.com/eulerline/eulerline) | Design stage |
-| Eulerchecker, the test checker | [eulerline/eulerchecker](https://github.com/eulerline/eulerchecker) | Early: works from a terminal, not yet as a CI check |
+| Eulerline, the merge queue | [eulerline/eulerline](https://github.com/eulerline/eulerline) | Design stage: the no-server spike has reported, no code yet |
+| Eulerchecker, the test checker | [eulerline/eulerchecker](https://github.com/eulerline/eulerchecker) | Early: works from a terminal. A GitHub action is built but has not run on a real change request yet |
 
 ## Rules for this repository
 

@@ -11,7 +11,7 @@ Each component has one job. The purpose of this page is to keep it that way.
 | **Eulerline** (merge queue) | The order in which changes land, and that the tested commit is the landed commit | Running tests, reviewing, deciding what is worth landing | A queued change → landed or ejected, with a reason |
 | **Eulerchecker** (test checker) | Whether a test depends on the change it claims to prove | Writing tests, running the full suite, measuring coverage | A base and a head, with test commands given by the caller or defined on the base → a verdict per test command |
 | **Evidence record** | One schema for "what was tested, what landed, and for which requirement" | Collecting, signing, storing or displaying it | Verdicts and outcomes from the tools → one record |
-| **Platform adapters** | Talking to GitHub, Azure DevOps and GitLab | Any decision | Built once, inside Eulerline, and reused by the other tools. A tool's CI wrapper may read the platform it runs on ([D10](decisions.md)) |
+| **Platform adapters** | Talking to GitHub, Azure DevOps and GitLab | Any decision | Built once, inside Eulerline, and reused by the other tools. A tool's CI wrapper may read the platform it runs on, and applies the exemption rule ([D10, D13](decisions.md)) |
 
 ## What sits outside
 
